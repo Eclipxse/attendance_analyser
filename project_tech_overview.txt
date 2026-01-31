@@ -1,0 +1,40 @@
+# Face Recognition Attendance System - Technical Overview
+
+## 1. Project Technology Stack
+This website is built using a modern, high-performance web development stack:
+
+- **Framework:** Next.js 15 (React-based framework for server-side rendering and static generation).
+- **Language:** TypeScript (Ensures type safety and code reliability).
+- **Styling:** Tailwind CSS (Utility-first CSS framework) + Framer Motion (for advanced animations and holographic effects).
+- **AI/ML Engine:** face-api.js (TensorFlow.js powered library for face detection and recognition).
+- **State Management:** Zustand (Lightweight global state management).
+- **Icons:** Lucide React (Modern, consistent icon set).
+- **Storage:** LocalStorage (Browser-based persistence for demo purposes).
+
+## 2. The Logic System
+The application operates on a "Register -> Detect -> Mark" workflow:
+
+### A. Registration Logic
+1. **Capture:** The system accesses the webcam stream and captures a still image of the user.
+2. **Analysis:** The AI scans the image to locate a face.
+3. **Encoding:** It generates a "Face Descriptor" - a unique array of 128 numbers (embedding) that mathematically represents the facial features.
+4. **Storage:** This descriptor, along with the student's name and ID, is saved to the system database.
+
+### B. Attendance Marking Logic
+1. **Continuous Scanning:** The Attendance page runs a real-time video loop (30+ frames per second).
+2. **Detection:** For every frame, the AI detects all faces present in the camera view.
+3. **Matching:** It compares the detected face's descriptor against the database of registered students using Euclidean distance.
+    - If the "distance" is below 0.6, it is considered a Match.
+4. **Action:**
+    - If a match is found, the system retrieves the Student ID.
+    - It checks if an attendance record already exists for "Today" + "This Student".
+    - If NOT marked, it creates a new record with status "Present" and the current timestamp.
+
+## 3. AI Face Detection Capability
+**YES, the AI is actively detecting the user's face.**
+
+- The system uses a **Single Shot Multibox Detector (SSD)** MobileNet V1 neural network for detecting faces.
+- It uses a **68-point Face Landmark Model** to align the face.
+- It uses a **Face Recognition Model** (ResNet-34 based) to calculate the unique 128-value descriptor.
+
+When you see the **Green/Indigo Brackets** around a face on the screen, that is the AI visualizing its detection in real-time. When it recognizes you, it automatically marks you as **PRESENT** in the system logs without you needing to press any buttons.
